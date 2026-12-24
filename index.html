@@ -32,8 +32,8 @@
       <a class="site-name" href="/">Aakruti Ghatole</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#work">Work</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="/resume.pdf" download data-goatcounter-click="resume-download" data-goatcounter-title="Résumé (nav)">Résumé</a></li>
         </ul>
@@ -119,21 +119,22 @@
       </div>
     </section>
 
-    <!-- Selected work -->
-    <section class="section" id="work" aria-labelledby="work-title">
+    <!-- Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="work-title">Selected work</h2>
+          <h2 id="projects-title">Projects</h2>
         </div>
 
-        <article class="work-feature" aria-labelledby="draftcheck-title">
-          <h3 id="draftcheck-title">DraftCheck</h3>
-          <p>An AI reviewer for engineering drawings. Meta Muse Spark reads the drawing, and six deterministic Python rules flag GD&amp;T and feature control frame errors. An agent proposes fixes, the rules run again, and any fix that fails is rolled back.</p>
-          <ul class="results">
-            <li><span class="metric">11 of 13</span> seeded issues caught across 17 drawings</li>
-            <li><span class="metric">10/10</span> proposed fixes verified</li>
-            <li>Peak memory cut from <span class="metric">662 MB to 128 MB</span></li>
-            <li><span class="metric">831 tests</span> running in CI</li>
+        <article class="project">
+          <div class="job-head">
+            <h3>DraftCheck</h3>
+            <p class="job-meta">Nov 2026</p>
+          </div>
+          <p class="summary">An AI reviewer for engineering drawings that checks every AI-proposed fix with deterministic rules.</p>
+          <ul>
+            <li>Meta Muse Spark reads each drawing, and six deterministic Python rules flag GD&amp;T and feature control frame errors, catching <span class="metric">11 of 13</span> seeded issues across 17 drawings.</li>
+            <li>An agent proposes fixes, the rules run again, and failed fixes roll back: <span class="metric">10/10</span> fixes verified. Cut peak memory from <span class="metric">662 MB to 128 MB</span> and shipped with <span class="metric">831 tests</span> in CI.</li>
           </ul>
           <p class="stack">Python, FastAPI, Muse Spark, Baseten, Render, GitHub Actions</p>
           <ul class="links">
@@ -143,39 +144,133 @@
           </ul>
         </article>
 
-        <div class="work-list">
-          <article class="work-item">
-            <h3>CAD verification at Foundation EGI</h3>
-            <p>Automated checks for an AI CAD Copilot: AI-generated models are compared against STEP ground truth through topological comparison and feature extraction, run over a dataset of 5,000+ generated CAD models.</p>
-            <p class="stack">Python, NX Open</p>
-          </article>
-
-          <article class="work-item">
-            <h3>FreeCAD contributions <span class="tag">Open source</span></h3>
-            <p>Pull requests to FreeCAD, the open-source 3D CAD platform: a dark-theme fix, Draft_AddToGroup hierarchy handling, and the TechDraw LineSpacingFactor setting.</p>
-            <p class="stack">C++</p>
-            <ul class="links">
-              <li><a href="https://github.com/ghatoleaakruti/FreeCAD" rel="noopener">View the fork</a></li>
-            </ul>
-          </article>
-
-          <article class="work-item">
+        <article class="project">
+          <div class="job-head">
             <h3>Cohort Control Tower <span class="tag">Hackathon</span></h3>
-            <p>Team project for the OncoSys AI Healthcare Hackathon. It detects changes in cancer research datasets, reruns only the affected analyses, and gives each research question a verdict with traced evidence. I built 9 data-quality checks, validated with 16 planted-bug unit tests, and the plain-language review interface. It passed <span class="metric">20/20</span> test releases.</p>
-            <p class="stack">Python, pandas, Streamlit</p>
-          </article>
+            <p class="job-meta">Nov 2026</p>
+          </div>
+          <p class="summary">A release monitor for cancer research data, built with a team of 3 at the OncoSys AI Healthcare Hackathon.</p>
+          <ul>
+            <li>Built 9 data-quality checks, including redacted survival records, duplicate patients, conflicting HER2 tests, and model leakage, validated with 16 planted-bug unit tests.</li>
+            <li>Built the plain-language review interface: verdict badges, a 17-term glossary with hover help, and a demo mode. The tool passed <span class="metric">20/20</span> test releases.</li>
+          </ul>
+          <p class="stack">Python, pandas, Streamlit</p>
+          <ul class="links">
+            <li><a href="https://github.com/AravindKumar2504/identity-crisis-control-tower" rel="noopener">View the code</a></li>
+          </ul>
+        </article>
+        <article class="project">
+          <div class="job-head">
+            <h3>Contributor, FreeCAD <span class="tag">Open source</span></h3>
+            <p class="job-meta">Mar 2026 – Apr 2026</p>
+          </div>
+          <p class="summary">Merged fixes to FreeCAD, the open-source 3D CAD platform.</p>
+          <ul>
+            <li>Stopped the dark theme from overriding the tree view’s font size.</li>
+            <li>Allowed negative line-spacing values in TechDraw preferences, matching what the object property already accepted.</li>
+          </ul>
+          <p class="stack">C++, Python</p>
+          <ul class="links">
+            <li><a href="https://github.com/FreeCAD/FreeCAD/pull/28595" rel="noopener">Dark theme fix</a></li>
+            <li><a href="https://github.com/FreeCAD/FreeCAD/pull/28711" rel="noopener">TechDraw fix</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-
-          <article class="work-item">
-            <h3>Enterprise Healthcare Plan Management API <span class="tag">Coursework</span></h3>
-            <p>A REST API for 3-level healthcare plan data. Plans are stored in Redis and indexed into Elasticsearch asynchronously as parent-child documents. ETag conditional requests prevent conflicting updates, deletes cascade across both stores, and requests are secured with OAuth2 JWTs and validated against JSON Schema.</p>
-            <p class="stack">Java, Spring Boot, Redis, Elasticsearch, OAuth2</p>
-            <ul class="links">
-              <li><a href="https://github.com/ghatoleaakruti/enterprisehealthcareplanmanagement" rel="noopener">View the code</a></li>
-            </ul>
-          </article>
-
+    <!-- Additional experience -->
+    <section class="section" id="additional" aria-labelledby="additional-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="additional-title">Additional experience</h2>
         </div>
+
+        <div class="entry">
+          <h3>VP of Technology, Graduate Student Government</h3>
+          <p class="job-meta">Northeastern University, May 2026 – Dec 2026</p>
+          <ul>
+            <li>Led a 10-member technology team across 5 projects.</li>
+            <li>Sole maintainer of the GSG website: 15 pages, ~200 monthly visitors.</li>
+            <li>Built a QR-based senate attendance app for 70 senators across 5 meetings, replacing form-based sign-in (Cloudflare Workers, SendGrid, GitHub Actions).</li>
+            <li>Built a resource navigator of ~160 resources and integrated a chatbot, with a GitHub-backed script that regenerates the navigator’s pages in one run.</li>
+            <li>Redesigned the funding pages, and trained new senators to edit the website and run the monthly newsletter on their own.</li>
+          </ul>
+          <p class="sub-role"><strong>Senator, Programs &amp; Operations</strong>, Feb 2025 – May 2026: led the April 2026 Graduate Gala (13-person team, ~200 attendees).</p>
+        </div>
+
+        <div class="entry">
+          <h3>Graduate Student Ambassador, College of Engineering</h3>
+          <p class="job-meta">Northeastern University, Jul 2026 – Dec 2026</p>
+          <ul>
+            <li>Designed applicant-trend dashboards for ~11K graduate application records, tracking shifts by institution, state, country, and department, as one of 8 analysts covering 98K+ records.</li>
+            <li>Sole maintainer of the ambassador website (WordPress on CampusPress): 15 pages and 10+ blog posts.</li>
+            <li>Upgraded the site to current platform versions with all 15 pages kept live, testing fixes such as broken blog images in drafts before release.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic projects -->
+    <section class="section" id="academic" aria-labelledby="academic-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="academic-title">Academic projects</h2>
+        </div>
+
+        <article class="project">
+          <div class="job-head">
+            <h3>Enterprise Healthcare Plan Management API</h3>
+            <p class="job-meta">INFO 7255 Big Data, Aug 2026</p>
+          </div>
+          <p class="summary">A REST API for 3-level healthcare plan data.</p>
+          <ul>
+            <li>ETag conditional requests prevent conflicting updates; requests are validated against JSON Schema and secured with OAuth2 JWTs.</li>
+            <li>Plans are stored in Redis and indexed into Elasticsearch asynchronously as parent-child documents, and deletes cascade across both stores.</li>
+          </ul>
+          <p class="stack">Java, Spring Boot, Redis, Elasticsearch</p>
+          <ul class="links">
+            <li><a href="https://github.com/ghatoleaakruti/enterprisehealthcareplanmanagement" rel="noopener">View the code</a></li>
+          </ul>
+        </article>
+
+        <h3 class="list-head">More coursework</h3>
+        <ul class="project-list">
+          <li>
+            <div class="pl-head">
+              <a class="pl-title" href="https://github.com/csye2026-aakruti/webapp" rel="noopener">Cloud-Native Web Application</a>
+              <span class="pl-meta">CSYE 6225 Cloud Computing, Apr 2026</span>
+            </div>
+            <p>A NestJS REST API on PostgreSQL, with Packer-built machine images for AWS and GCP, CloudWatch monitoring, and GitHub Actions CI.</p>
+          </li>
+          <li>
+            <div class="pl-head">
+              <a class="pl-title" href="https://github.com/ghatoleaakruti/theory-practical_applications-genai" rel="noopener">Generative AI coursework</a>
+              <span class="pl-meta">CSYE 7380 Generative AI, Spring 2026</span>
+            </div>
+            <p>Fine-tuned Mistral-7B for text-to-SQL with QLoRA, and trained a diffusion model from scratch in PyTorch.</p>
+          </li>
+          <li>
+            <div class="pl-head">
+              <a class="pl-title" href="https://github.com/ghatoleaakruti/DMDD_Project" rel="noopener">Healthcare Management System</a>
+              <span class="pl-meta">Database Design, team project</span>
+            </div>
+            <p>A SQL Server database with stored procedures, column-level encryption, audit triggers, and Power BI dashboards.</p>
+          </li>
+          <li>
+            <div class="pl-head">
+              <span class="pl-title">Selenium test automation</span>
+              <span class="pl-meta">INFO 6255 Software Quality, team project, Nov 2026</span>
+            </div>
+            <p>Java and Maven UI tests. I built the Canvas Events scenario and the Excel reader that feeds test data.</p>
+          </li>
+          <li>
+            <div class="pl-head">
+              <a class="pl-title" href="https://github.com/ghatoleaakruti/tesla_trading_strategy" rel="noopener">Tesla return prediction and trading strategy</a>
+              <span class="pl-meta">INFO 6105 Data Science Engineering</span>
+            </div>
+            <p>Forecast Tesla daily returns with regression and ensemble models on 50+ technical, macroeconomic, and news-sentiment features, then simulated trading against buy-and-hold.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -207,48 +302,6 @@
             <dd>Docker, GCP, Cloudflare Workers, Render, Git</dd>
           </div>
         </dl>
-      </div>
-    </section>
-
-    <!-- Additional experience -->
-    <section class="section" id="additional" aria-labelledby="additional-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="additional-title">Additional experience</h2>
-        </div>
-
-        <div class="entry">
-          <h3>VP of Technology, Graduate Student Government</h3>
-          <p class="job-meta">Northeastern University, May 2026 – Dec 2026</p>
-          <ul>
-            <li>Led a 10-member technology team across 5 projects.</li>
-            <li>Sole maintainer of the GSG website: 15 pages, ~200 monthly visitors.</li>
-            <li>Built a resource navigator of ~160 resources and integrated a chatbot, with a GitHub-backed script that regenerates the navigator’s pages in one run.</li>
-            <li>Redesigned the funding pages, and trained new senators to edit the website and run the monthly newsletter on their own.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <h3>Senator, Programs &amp; Operations, Graduate Student Government</h3>
-          <p class="job-meta">Northeastern University, Feb 2025 – May 2026</p>
-          <ul>
-            <li>Led the April 2026 Graduate Gala: a team of 13 and ~200 attendees.</li>
-            <li>Led Pause and Play, a mental-health event for ~50–60 students.</li>
-            <li>Interviewed and selected senators for the spring 2026 recruitment cycle.</li>
-            <li>Senator of the Month, October 2025.</li>
-          </ul>
-        </div>
-
-        <div class="entry">
-          <h3>Graduate Student Ambassador, College of Engineering</h3>
-          <p class="job-meta">Northeastern University, Jul 2026 – Dec 2026</p>
-          <ul>
-            <li>Designed applicant-trend dashboards for ~11K graduate application records, tracking shifts by institution, state, country, and department, as one of 8 analysts covering 98K+ records.</li>
-            <li>Sole maintainer of the ambassador website (WordPress on CampusPress): 15 pages and 10+ blog posts.</li>
-            <li>Upgraded the site to current platform versions with all 15 pages kept live, testing fixes such as broken blog images in drafts before release.</li>
-            <li>Represented the college at NU Grad Fair, Plus One Fair, and a UConn student visit.</li>
-          </ul>
-        </div>
       </div>
     </section>
 
