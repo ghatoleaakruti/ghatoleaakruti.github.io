@@ -126,15 +126,17 @@
           <h2 id="projects-title">Projects</h2>
         </div>
 
-        <article class="project">
+        <article class="project project-featured">
           <div class="job-head">
             <h3>DraftCheck</h3>
             <p class="job-meta">Nov 2026</p>
           </div>
-          <p class="summary">An AI reviewer for engineering drawings that checks every AI-proposed fix with deterministic rules.</p>
-          <ul>
-            <li>Meta Muse Spark reads each drawing, and six deterministic Python rules flag GD&amp;T and feature control frame errors, catching <span class="metric">11 of 13</span> seeded issues across 17 drawings.</li>
-            <li>An agent proposes fixes, the rules run again, and failed fixes roll back: <span class="metric">10/10</span> fixes verified. Cut peak memory from <span class="metric">662 MB to 128 MB</span> and shipped with <span class="metric">831 tests</span> in CI.</li>
+          <p class="summary">An AI reviewer for engineering drawings that checks every AI-proposed fix with deterministic rules. Meta Muse Spark reads the drawing, six Python rules flag GD&amp;T and feature control frame errors, and an agent proposes fixes. The rules run again, and any fix that fails is rolled back.</p>
+          <ul class="results">
+            <li><span class="metric">11 of 13</span> seeded issues caught across 17 drawings</li>
+            <li><span class="metric">10/10</span> proposed fixes verified</li>
+            <li>Peak memory cut from <span class="metric">662 MB to 128 MB</span></li>
+            <li><span class="metric">831 tests</span> running in CI</li>
           </ul>
           <p class="stack">Python, FastAPI, Muse Spark, Baseten, Render, GitHub Actions</p>
           <ul class="links">
