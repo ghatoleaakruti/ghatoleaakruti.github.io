@@ -1,0 +1,17 @@
+name = "portfolio-contact"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Sites allowed to send the form. Remove the localhost entry after launch.
+ALLOWED_ORIGINS = "https://ghatoleaakruti.github.io,http://localhost:8000"
+
+# 3 messages per minute per IP address.
+[[ratelimits]]
+name = "CONTACT_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
