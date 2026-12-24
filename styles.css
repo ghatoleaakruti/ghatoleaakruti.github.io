@@ -339,35 +339,22 @@ a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 
 .job > ul:last-child { margin-top: 1rem; }
 
-/* ---------- Selected work ---------- */
-.work-feature {
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  border: 1.5px solid var(--ink);
-  margin-bottom: 2.5rem;
-}
-
-.work-feature h3 { font-size: var(--step-2); font-stretch: 112%; }
-
-.work-feature .results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.75rem 2rem;
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0;
-}
-.work-feature .results li { margin: 0; }
+/* ---------- Projects (same format for every project) ---------- */
+.project { padding-block: 1.75rem; border-top: 1px solid var(--rule); }
+.project:first-of-type { border-top: 0; padding-top: 0; }
+.project .summary { margin: 0.35rem 0 0.75rem; }
+.project > ul:not(.links) { margin-bottom: 0.75rem; }
 
 .stack { color: var(--slate); font-size: var(--step--1); }
 
-.work-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 2.5rem;
-}
-
-.work-item { padding-top: 1rem; border-top: 1.5px solid var(--ink); }
-.work-item h3 { margin-bottom: 0.5rem; }
+/* Compact list: smaller projects that show the journey */
+.list-head { margin-top: 2.5rem; font-size: var(--step-0); }
+.project-list { list-style: none; padding: 0; margin-top: 0.75rem; border-top: 1px solid var(--rule); }
+.project-list li { max-width: none; margin: 0; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+.project-list .pl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1.5rem; }
+.project-list .pl-title { font-weight: 600; }
+.project-list .pl-meta { color: var(--slate); font-size: var(--step--1); }
+.project-list p { margin-top: 0.25rem; }
 
 .tag {
   display: inline-block;
@@ -384,7 +371,7 @@ a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   padding: 0;
   list-style: none;
 }
@@ -405,6 +392,9 @@ a:hover { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 .entry + .entry { margin-top: 1.75rem; }
 .entry h3 { font-size: var(--step-0); }
 .entry .job-meta { margin-bottom: 0.4rem; }
+.entry .sub-role { margin-top: 0.75rem; }
+.entry .degree { margin-top: 0.2rem; }
+.entry .coursework { margin-top: 0.5rem; color: var(--slate); }
 
 /* ---------- Contact form ---------- */
 .contact-grid {
