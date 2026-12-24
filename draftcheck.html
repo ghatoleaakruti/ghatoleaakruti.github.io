@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DraftCheck case study | Aakruti Ghatole</title>
+  <meta name="description" content="DraftCheck: an AI checker for engineering drawings. Meta's Muse Spark models read the drawing, six deterministic Python rules decide, and every AI-proposed fix is re-checked before it is kept.">
+  <link rel="canonical" href="https://ghatoleaakruti.github.io/draftcheck.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="DraftCheck case study | Aakruti Ghatole">
+  <meta property="og:description" content="The model reads and reasons; deterministic Python decides.">
+  <meta property="og:url" content="https://ghatoleaakruti.github.io/draftcheck.html">
+  <meta property="og:image" content="https://ghatoleaakruti.github.io/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151C21" media="(prefers-color-scheme: dark)">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-name" href="/">Aakruti Ghatole</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#experience">Experience</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/resume.pdf" download data-goatcounter-click="resume-download" data-goatcounter-title="Résumé (case study nav)">Résumé</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <h1>DraftCheck</h1>
+        <p>An AI checker that catches GD&amp;T and dimensioning errors in engineering drawings. The model reads and reasons; deterministic Python decides.</p>
+        <p class="muted">Built Oct 27 – Nov 4, 2026, for the Meta Global AI Developer Hackathon.</p>
+        <ul class="links">
+          <li><a href="https://draftcheck.onrender.com" rel="noopener" data-goatcounter-click="draftcheck-demo" data-goatcounter-title="DraftCheck demo (case study)">Try the demo</a></li>
+          <li><a href="https://github.com/ghatoleaakruti/draftCheck" rel="noopener" data-goatcounter-click="draftcheck-repo" data-goatcounter-title="DraftCheck repo (case study)">View the code</a></li>
+          <li><a href="https://draftcheck.onrender.com/eval.html" rel="noopener">See every test drawing</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The problem -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="wrap prose">
+        <div class="section-head">
+          <h2 id="problem-title">The problem</h2>
+        </div>
+        <p>Every engineering drawing is checked by hand before release. The checker looks for tolerances that refer to datums nobody defined, dimensions with no tolerance, and holes placed too close to an edge. It is slow, and errors still get through. When they do, the shop builds the part as drawn, and the mistake becomes rework or scrap.</p>
+        <p>A vision model can read a drawing quickly, but it can also be wrong with confidence. So the question I designed around was: how do you use a model’s speed without trusting its judgment?</p>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap prose">
+        <div class="section-head">
+          <h2 id="how-title">How it works</h2>
+        </div>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 700 190" role="img" aria-labelledby="flow-title flow-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="flow-title">DraftCheck pipeline</title>
+            <desc id="flow-desc">Read, then Check, then Correct, then Verify. Verify loops back to Correct when an edit fails, which is rolled back. When the drawing is clean or after 3 rounds, it exports a redlined PDF.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 L10 5 L0 10 z" style="fill: var(--red)"/>
+              </marker>
+            </defs>
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="30" width="120" height="58"/>
+              <rect x="162" y="30" width="120" height="58"/>
+              <rect x="322" y="30" width="120" height="58"/>
+              <rect x="482" y="30" width="120" height="58"/>
+              <line x1="122" y1="59" x2="160" y2="59" marker-end="url(#arrow)"/>
+              <line x1="282" y1="59" x2="320" y2="59" marker-end="url(#arrow)"/>
+              <line x1="442" y1="59" x2="480" y2="59" marker-end="url(#arrow)"/>
+              <line x1="602" y1="59" x2="690" y2="59" marker-end="url(#arrow)"/>
+              <path d="M542 88 C542 150, 382 150, 382 90" style="stroke: var(--red)" marker-end="url(#arrow-red)"/>
+            </g>
+            <g fill="currentColor" font-family="inherit" text-anchor="middle">
+              <text x="62" y="56" font-size="16" font-weight="600">Read</text>
+              <text x="62" y="76" font-size="11">model extracts data</text>
+              <text x="222" y="56" font-size="16" font-weight="600">Check</text>
+              <text x="222" y="76" font-size="11">6 Python rules</text>
+              <text x="382" y="56" font-size="16" font-weight="600">Correct</text>
+              <text x="382" y="76" font-size="11">agent proposes edits</text>
+              <text x="542" y="56" font-size="16" font-weight="600">Verify</text>
+              <text x="542" y="76" font-size="11">rules run again</text>
+              <text x="646" y="20" font-size="11">clean or 3 rounds:</text>
+              <text x="646" y="34" font-size="11">redline PDF</text>
+              <text x="462" y="172" font-size="11" style="fill: var(--red)">failed edit rolled back, next round</text>
+            </g>
+          </svg>
+          <figcaption>The model never decides whether a rule passes. Only re-running the rules does.</figcaption>
+        </figure>
+
+        <h3>Read</h3>
+        <p>Muse Spark Open, running on Baseten, turns the drawing into structured data: dimensions, tolerances, feature control frames, datums, units, and the general tolerance. Muse Spark on Meta’s API reads the same page in parallel, and Python flags every value the two readings disagree on. The engineer confirms or edits the values in a table next to the drawing.</p>
+
+        <h3>Check</h3>
+        <p>Six deterministic Python rules run on the confirmed data. They catch undefined or duplicate datums, form tolerances that wrongly reference a datum, position tolerances with no basic dimensions, missing units or tolerances, and holes too close to an edge. Each finding explains itself with the drawing’s own values, for example: “The frames reference A, B, C, but nothing defines C.”</p>
+
+        <h3>Correct</h3>
+        <p>For each error, the agent proposes the smallest edit with a one-sentence engineering reason. It can only choose from four operations, and none of them delete anything, because deleting a callout is the cheapest way to make a finding disappear.</p>
+
+        <h3>Verify</h3>
+        <p>Each edit is applied to a copy of the data, and the rules run again. An edit that doesn’t clear the findings it cites is rolled back before the next round, so the drawing only carries edits the rules confirmed. The loop stops when the drawing is clean or after three rounds, and exports a redlined PDF and a CSV of corrections for an engineer to review.</p>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="section" aria-labelledby="results-title">
+      <div class="wrap prose">
+        <div class="section-head">
+          <h2 id="results-title">Results</h2>
+        </div>
+        <p>I evaluated DraftCheck on 17 drawings I generated with known answers, covering ten part types, including plates, a gear, a flange, a stepped shaft, and a bolted assembly. Each drawing ran end to end, from reading through the correction loop, once per model, and Python scored the output against ground truth. Both models scored the same on the results below.</p>
+
+        <div class="results-table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Measure</th>
+                <th scope="col">Result</th>
+                <th scope="col">How it was measured</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Seeded issues caught</td>
+                <td><span class="metric">11 of 13</span></td>
+                <td>13 errors planted across the 17 drawings, each with a known answer</td>
+              </tr>
+              <tr>
+                <td>False alarms</td>
+                <td>1</td>
+                <td>Findings on drawings where the ground truth has none, including the 6 error-free ones</td>
+              </tr>
+              <tr>
+                <td>Fixes verified</td>
+                <td><span class="metric">10/10</span></td>
+                <td>A fix counts only if re-running the rules clears the findings it targeted</td>
+              </tr>
+              <tr>
+                <td>Peak memory</td>
+                <td><span class="metric">662 MB to 128 MB</span></td>
+                <td>Peak resident memory of the whole process on a 4-page A0 PDF, measured locally with the model faked</td>
+              </tr>
+              <tr>
+                <td>Tests</td>
+                <td><span class="metric">831</span></td>
+                <td>pytest and ruff run in GitHub Actions on every pull request; main is protected until CI passes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>Where it missed: both models skipped a hole-to-edge warning on one bracket, and each missed one duplicate datum because it read only one of the two symbols sharing a letter. The single false alarm was a hole-to-edge warning on a clean drawing. The full breakdown is on the <a href="https://draftcheck.onrender.com/eval.html" rel="noopener">test results dashboard</a>.</p>
+
+        <p>The memory fix came from production: large multi-page PDFs pushed the free host past its limit, because every page was rendered at full size twice. DraftCheck now renders only page 1, once, at a capped size, and logs memory at each stage.</p>
+      </div>
+    </section>
+
+    <!-- What I owned -->
+    <section class="section" aria-labelledby="owned-title">
+      <div class="wrap prose">
+        <div class="section-head">
+          <h2 id="owned-title">What I owned</h2>
+        </div>
+        <p>I built DraftCheck on my own during the hackathon. The code was written with Claude Code under my direction. The decisions were mine:</p>
+        <ul>
+          <li>The architecture, including the split between what the model may do (read, propose) and what only code may do (decide).</li>
+          <li>The six rules and their thresholds, drawing on my mechanical engineering background and my work on Solid Edge’s Feature Control Frame tooling at Siemens.</li>
+          <li>The safeguards: the fixed edit menu, the ban on deletions, rollback of failed edits, and the three-round cap.</li>
+          <li>The evaluation: the 17 drawings, their seeded issues, and the scoring against ground truth.</li>
+          <li>Engineering review of every change, through 38 pull requests that each had to pass CI before merging, plus the production fixes for memory and a server that froze during uploads.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Limitations -->
+    <section class="section" aria-labelledby="limits-title">
+      <div class="wrap prose">
+        <div class="section-head">
+          <h2 id="limits-title">Limitations</h2>
+        </div>
+        <ul>
+          <li>This is a small, controlled evaluation. The 17 drawings were generated by a script, so they are cleaner than what a shop sees, and the results don’t show production accuracy.</li>
+          <li>Six rules cover a small part of the GD&amp;T standard.</li>
+          <li>Only page 1 of a drawing is read.</li>
+          <li>Circular runout and profile-of-a-surface frames aren’t read reliably yet (0 of 3), and hole tables aren’t extracted as dimensions.</li>
+          <li>Fixes are proposals for an engineer to review, not edits to the CAD model.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- What I'd do next -->
+    <section class="section" aria-labelledby="next-title">
+      <div class="wrap prose">
+        <div class="section-head">
+          <h2 id="next-title">What I’d do next</h2>
+        </div>
+        <ul>
+          <li>Stress-test on cluttered, overlapping drawings that look more like real shop drawings.</li>
+          <li>Link each feature control frame to the feature it controls, so the rules can catch wrong symbols and inconsistent dimension chains.</li>
+          <li>Add checks for drawing notes, BOM tables, and assemblies.</li>
+          <li>Write redlines back into CAD-native formats instead of a PDF.</li>
+        </ul>
+        <ul class="links">
+          <li><a href="https://draftcheck.onrender.com" rel="noopener" data-goatcounter-click="draftcheck-demo" data-goatcounter-title="DraftCheck demo (case study end)">Try the demo</a></li>
+          <li><a href="https://github.com/ghatoleaakruti/draftCheck" rel="noopener" data-goatcounter-click="draftcheck-repo" data-goatcounter-title="DraftCheck repo (case study end)">View the code</a></li>
+          <li><a href="/#projects">Back to projects</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© Aakruti Ghatole</p>
+      <p><a href="/resume.pdf" download data-goatcounter-click="resume-download" data-goatcounter-title="Résumé (case study footer)">Résumé</a></p>
+    </div>
+  </footer>
+</body>
+</html>
