@@ -96,9 +96,10 @@
             <li><span class="role-title">R&amp;D Intern – Python Automation &amp; AI Pipelines</span> <span class="role-dates">Jul 2025 – Dec 2025</span></li>
           </ul>
           <ul>
-            <li>Built the automated verification pipeline for the company’s AI Copilot, comparing AI-generated CAD models against STEP ground truth through topological comparison and feature extraction (Python, NX Open), cutting manual processing time by <span class="metric">40%</span>.</li>
-            <li>Co-developed a Python workflow generating 101 dimensional variants per part, producing 5,000+ CAD models from 50+ base files across 5+ part families as the Copilot’s verification dataset.</li>
-            <li>Engineered a Python DXF-to-XML extraction tool covering 6+ CAD entity types and resolved ingestion failures, giving downstream data pipelines reliable input.</li>
+            <li>Bridged Siemens NX and the company’s AI Copilot: built the Python and NX Open pipeline that took 50+ base parts across 6 CAD part types through parametric setup, augmentation (100 variants per part, 5,000+ models), STEP export, and per-file cross-format feature verification, producing its training and evaluation sets and cutting manual verification time by <span class="metric">40%</span>.</li>
+            <li>Closed the loop with the model: used Copilot results to find failing part types, edited the augmented data for those parts, and reran the full pipeline to generate targeted training data, checking every generated part before it reached training.</li>
+            <li>Refined the Lark grammar and validation code for an LLM workflow that generated dimension and GD&amp;T callouts in the company’s domain-specific language, using parser errors to steadily raise the share of valid model output.</li>
+            <li>Ran and debugged the company’s agentic GD&amp;T pipeline end to end (CAD conversion, AI feature detection, labeling, GD&amp;T generation), fixing a reporting bug.</li>
           </ul>
         </article>
 
@@ -112,7 +113,7 @@
             <li><span class="role-title">Graduate Trainee Engineer</span> <span class="role-dates">Jul 2022 – Dec 2023</span></li>
           </ul>
           <ul>
-            <li>Owned end-to-end delivery of 7+ C++20 features for Solid Edge’s GD&amp;T Feature Control Frame tooling across UI, COM, and backend data layers.</li>
+            <li>Owned end-to-end delivery of 7+ C++20 features for Solid Edge’s GD&amp;T Feature Control Frame tooling across UI, COM, and backend data layers, used by engineers to finalize drawings before machining.</li>
             <li>Cut manual QA effort by <span class="metric">25%</span> by building C++ unit test suites and automated test pipelines integrated with CI.</li>
             <li>Investigated and resolved QA- and customer-reported defects, including on features I shipped, in a large legacy C++ codebase.</li>
           </ul>
@@ -179,7 +180,7 @@
             <li>Led a 10-member technology team across 5 projects.</li>
             <li>Sole maintainer of the GSG website: 15 pages, ~200 monthly visitors.</li>
             <li>Built a QR-based senate attendance app for 70 senators across 5 meetings, replacing form-based sign-in (Cloudflare Workers, SendGrid, GitHub Actions).</li>
-            <li>Built a resource navigator of ~160 resources and integrated a chatbot, with a GitHub-backed script that regenerates the navigator’s pages in one run.</li>
+            <li>Built a resource navigator of ~160 resources, backed by a GitHub repo and a script that regenerates its pages in one run.</li>
             <li>Redesigned the funding pages, and trained new senators to edit the website and run the monthly newsletter on their own.</li>
           </ul>
           <p class="sub-role"><strong>Senator, Programs &amp; Operations</strong>, Feb 2025 – May 2026: led the April 2026 Graduate Gala (13-person team, ~200 attendees).</p>
