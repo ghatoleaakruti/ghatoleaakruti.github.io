@@ -4,8 +4,8 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [vars]
-# Sites allowed to send the form. Remove the localhost entry after launch.
-ALLOWED_ORIGINS = "https://ghatoleaakruti.github.io,http://localhost:8000"
+# Sites allowed to send the form.
+ALLOWED_ORIGINS = "https://ghatoleaakruti.github.io"
 
 # 3 messages per minute per IP address.
 [[ratelimits]]
